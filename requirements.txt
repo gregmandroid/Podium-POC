@@ -1,0 +1,27 @@
+# Podium POC — free-tier, CPU-only, no local GPU needed
+# Pin loosely for POC; pin exactly before any public release.
+
+gradio>=5.0
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.0
+python-dotenv>=1.0
+
+# Orchestration
+langgraph>=0.2
+langchain-core>=0.3
+
+# Free LLM / inference clients
+groq>=0.11
+huggingface-hub>=0.26
+requests>=2.32
+
+# RAG — local embeddings + ChromaDB (no server)
+chromadb>=0.5
+sentence-transformers>=3.0
+
+# Audio (Whisper via API in v1; local whisper is optional)
+# openai-whisper is NOT installed by default — use Groq/HF Whisper API instead.
+
+# Utils
+tiktoken>=0.7
