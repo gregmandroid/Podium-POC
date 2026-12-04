@@ -1,0 +1,29 @@
+# Secrets — never commit these
+.env
+*.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Data / local DB — rebuildable from data/docs/
+chroma_db/
+*.db
+*.sqlite3
+
+# Logs / eval outputs
+logs/
+*.log
+runs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# HF Spaces
+.muse/
