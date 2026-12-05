@@ -1,4 +1,6 @@
-"""Vision-language tool — Qwen2-VL / SmolVLM2 via Hugging Face Inference.
+"""Vision-language tool — SmolVLM2 2.2B first, Qwen2-VL 7B for document accuracy.
+
+Greg's pick, Dec 5, 2026. See VISION_MODEL / VISION_FALLBACK_MODEL in config.py.
 
 v1 stub: returns a clear not-configured message if HF_TOKEN is missing.
 Implement the HF Inference call in Phase 2, after chat + RAG work.
