@@ -1,5 +1,6 @@
-"""Speech tool — Whisper STT via Groq/HF (free tier). TTS is a Phase 2 stub.
+"""Speech tool — Whisper large-v3-turbo STT via Groq, Piper TTS in Phase 2.
 
+Greg's picks, Dec 5, 2026. See STT_MODEL / TTS_MODEL in config.py.
 Do NOT install openai-whisper locally for this POC — use the API.
 """
 from ..config import GROQ_API_KEY
