@@ -3,6 +3,7 @@
 v1 rule: keyword + LLM routing, no auto tool-chaining without a plan.
 Keep this file small. Each capability lives in orchestrator/tools/*.
 """
+from .safety import check_message, check_tool_call, log_block
 from .tools import llm as llm_tool, rag as rag_tool, vision as vision_tool, image as image_tool, speech as speech_tool, reasoning as reasoning_tool
 
 
@@ -23,10 +24,20 @@ def _intent(message: str, has_image: bool, has_audio: bool) -> str:
 
 def route(message, image_path=None, audio_path=None, memory=None):
     """Return {'text': str, 'image_path': str|None}."""
+    # Safety first, in code, before any LLM or tool call. See orchestrator/safety.py.
+    allowed, reason = check_message(message or "")
+    if not allowed:
+        log_block(reason, context=f"message={str(message)[:200]}")
+        return {"text": f"I can't do that. {reason} See docs/SAFETY.md for Podium's laws.", "image_path": None}
+
     if audio_path:
         message = speech_tool.transcribe(audio_path) or message
 
     intent = _intent(message, bool(image_path), bool(audio_path))
+    tool_ok, tool_reason = check_tool_call(intent)
+    if not tool_ok:
+        log_block(tool_reason, context=f"intent={intent}")
+        return {"text": f"I can't do that. {tool_reason}", "image_path": None}
 
     if intent == "vision":
         return {"text": vision_tool.describe(image_path, message), "image_path": None}
