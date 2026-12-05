@@ -1,4 +1,7 @@
-"""Diffusion tool — SDXL Turbo / FLUX.1-schnell via Hugging Face Inference.
+"""Diffusion tool — FLUX.1-schnell via Hugging Face Inference.
+
+Greg's pick, Dec 5, 2026. See IMAGE_MODEL in config.py — verify the
+image provider in Phase 2, HF Inference is now paid.
 
 v1 stub: returns None if HF_TOKEN is missing, so the UI degrades gracefully.
 """
