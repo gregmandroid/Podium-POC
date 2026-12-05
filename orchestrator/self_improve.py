@@ -17,6 +17,8 @@ import json
 import os
 from datetime import datetime
 
+from .safety import check_code_change, log_block
+
 LOG_PATH = "logs/runs.jsonl"
 
 
@@ -31,6 +33,14 @@ def log_run(prompt: str, tool: str, ok: bool, latency_ms: int, notes: str = ""):
             "latency_ms": latency_ms,
             "notes": notes,
         }) + "\n")
+
+
+def propose_code_change(path: str, diff_text: str = "") -> tuple[bool, str]:
+    """Recursion gate: check a proposed code change in code, before a human sees it."""
+    allowed, reason = check_code_change(path, diff_text)
+    if not allowed:
+        log_block(reason, context=f"path={path}")
+    return allowed, reason
 
 
 def propose_improvement(failures: list[str]) -> str:
